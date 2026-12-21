@@ -501,6 +501,20 @@ a:focus-visible {
     color: inherit;
     text-decoration: none;
   }
+
+  html[data-print-style="bw"] .resume {
+    --accent: #000;
+    --line: #999;
+  }
+
+  html[data-print-style="bw"] .resume * { color: #000; }
+  html[data-print-style="bw"] .resume a { text-decoration: underline; }
+  html[data-print-style="bw"] .company-header { background: none; }
+  html[data-print-style="bw"] .nested-role,
+  html[data-print-style="bw"] .resume td { border-color: var(--line); }
+  html[data-print-style="bw"] .promotion { border-color: #595959; }
+  html[data-print-style="bw"] .resume li::marker,
+  html[data-print-style="bw"] .skill + .skill::before { color: #000; }
 }
 </style>
 </head>
@@ -522,6 +536,14 @@ a:focus-visible {
       <option value="plex">IBM Plex Sans</option>
       <option value="inter">Inter</option>
       <option value="lato">Lato</option>
+    </select>
+  </label>
+
+  <label>
+    PDF format
+    <select id="printStyleSelect">
+      <option value="color">Color</option>
+      <option value="bw">Black &amp; white</option>
     </select>
   </label>
 
@@ -1021,6 +1043,14 @@ a:focus-visible {
 
   themeSelect.addEventListener("change", applyAppearance);
   fontSelect.addEventListener("change", applyAppearance);
+
+  const printStyleSelect = document.getElementById("printStyleSelect");
+  function applyPrintStyle() {
+    root.dataset.printStyle = printStyleSelect.value;
+  }
+  printStyleSelect.addEventListener("change", applyPrintStyle);
+  window.addEventListener("beforeprint", applyPrintStyle);
+  applyPrintStyle();
 
   document.getElementById("printButton").addEventListener("click", function () {
     window.print();
