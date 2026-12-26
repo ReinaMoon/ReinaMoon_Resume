@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juyoung Moon — Senior Engineering Manager</title>
+<meta name="description" content="Juyoung Moon, Senior Engineering Manager in Berlin. Cloud, platform, data, and quality engineering leadership.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Juyoung Moon — Senior Engineering Manager">
+<meta property="og:description" content="Juyoung Moon, Senior Engineering Manager in Berlin. Cloud, platform, data, and quality engineering leadership.">
+<meta property="og:url" content="https://reinamoon.github.io/ReinaMoon_Resume/">
+<meta property="og:image" content="https://reinamoon.github.io/ReinaMoon_Resume/preview/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23264966'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EJM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=Inter:wght@400;700&family=Lato:wght@400;700&family=Source+Sans+3:wght@400;700&display=swap">
 
 <style>
@@ -79,8 +89,16 @@ a:focus-visible {
   color: var(--ink);
 }
 
-.print-button {
+.download-link {
   margin-left: auto;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  padding: 7px 10px;
+  background: white;
+  text-decoration: none;
+}
+
+.print-button {
   border-color: var(--accent);
   background: var(--accent);
   color: white;
@@ -338,7 +356,7 @@ a:focus-visible {
   }
 
   .toolbar label { gap: 5px; }
-  .print-button { margin-left: 0; }
+  .download-link { margin-left: 0; }
 
   .header { padding: 28px 22px 24px; }
   .content { padding: 0 22px 30px; }
@@ -426,7 +444,8 @@ a:focus-visible {
   .name { font-size: 27pt; }
   .title { font-size: 13pt; margin-bottom: 12px; }
 
-  .contact-info { font-size: 8pt; }
+  .contact-info { font-size: 9pt; }
+  .online-resume::after { content: ": reinamoon.github.io/ReinaMoon_Resume"; }
 
   .section { margin-bottom: 17px; }
 
@@ -440,6 +459,16 @@ a:focus-visible {
   .summary {
     font-size: 10pt;
     line-height: 1.5;
+  }
+
+  .page-start {
+    break-before: page;
+  }
+
+  .company + .company.page-start {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .company + .company {
@@ -552,6 +581,8 @@ a:focus-visible {
     </select>
   </label>
 
+  <a class="download-link" href="Juyoung-Moon-Resume.pdf" download>Download PDF</a>
+
   <button class="print-button" id="printButton" type="button">
     Print / Save PDF
   </button>
@@ -576,7 +607,7 @@ a:focus-visible {
 
       <div class="contact-break"></div>
 
-      <a href="https://reinamoon.github.io/ReinaMoon_Resume/index.html"
+      <a class="online-resume" href="https://reinamoon.github.io/ReinaMoon_Resume/index.html"
          target="_blank" rel="noopener noreferrer">
         Interactive Online Resume
       </a>
@@ -619,7 +650,7 @@ a:focus-visible {
         </ul>
       </article>
 
-      <article class="company">
+      <article class="company page-start">
         <header class="company-header">
           <h3 class="company-name">IONOS SE</h3>
           <div class="company-meta">
